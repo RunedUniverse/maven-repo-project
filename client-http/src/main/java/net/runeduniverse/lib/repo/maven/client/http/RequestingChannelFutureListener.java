@@ -81,7 +81,8 @@ public class RequestingChannelFutureListener implements ChannelFutureListener {
 		}
 		if (this.maxRetries < this.retryCnt.incrementAndGet()) {
 			// ok, we are done trying!
-			this.processor.completeExceptionally(new RepoException("Max Retries exceeded!"));
+			this.processor.completeExceptionally(
+					new RepoException("Max Retries exceeded! {URI: \"" + this.dataRequest.uri() + "\"}"));
 			execAfter();
 			return;
 		}

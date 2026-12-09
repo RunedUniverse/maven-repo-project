@@ -76,7 +76,7 @@ public class HttpDataRequest {
 	}
 
 	public URI origUri() {
-		return this.uri;
+		return this.origUri;
 	}
 
 	public URI uri() {
