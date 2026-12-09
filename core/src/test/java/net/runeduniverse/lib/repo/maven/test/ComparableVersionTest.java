@@ -26,10 +26,10 @@ import net.runeduniverse.lib.repo.maven.data.ComparableVersion;
 
 public class ComparableVersionTest {
 
-	protected ComparableVersion compoundVersionA = new ComparableVersion("2.0.1-1-999999-SNAPSHOT");
-	protected ComparableVersion compoundVersionB = new ComparableVersion("2.1.1-1-999999-SNAPSHOT");
-	protected ComparableVersion compoundVersionC = new ComparableVersion("2.0.1-2-999999-SNAPSHOT");
-	protected ComparableVersion compoundVersionD = new ComparableVersion("2.2.1-1-999999-SNAPSHOT");
+	protected ComparableVersion compoundVersionA = new ComparableVersion(/* 1 */ "2.0.1-1-999999-SNAPSHOT");
+	protected ComparableVersion compoundVersionB = new ComparableVersion(/* 3 */ "2.1.1-1-999999-SNAPSHOT");
+	protected ComparableVersion compoundVersionC = new ComparableVersion(/* 2 */ "2.0.1-2-999999-SNAPSHOT");
+	protected ComparableVersion compoundVersionD = new ComparableVersion(/* 4 */ "2.2.1-1-999999-SNAPSHOT");
 
 	@Test
 	@Tag("smoke")
