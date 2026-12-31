@@ -21,19 +21,29 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>net.runeduniverse.lib.repo</groupId>
-	<artifactId>jit-maven-repo-proxy-parent</artifactId>
-	<version>0.1.0</version>
+	<artifactId>maven-repo-project</artifactId>
+	<version>1.0.0</version>
 	<packaging>pom</packaging>
 
-	<name>JIT Maven Repository Proxy - Parent</name>
-	<description>JIT Maven Repository Proxy Project</description>
-	<url>https://github.com/RunedUniverse/jit-maven-repo-proxy</url>
+	<name>Maven Repository Project</name>
+	<description>Maven Repository Project (Client/Server/Proxy/Validator)</description>
+	<url>https://github.com/RunedUniverse/maven-repo-project</url>
 	<inceptionYear>2026</inceptionYear>
 
 	<modules>
 		<module>bom</module>
+		<module>sbom</module>
 		<module>api</module>
 		<module>core</module>
+		<module>client-core</module>
+		<module>client-http</module>
+		<module>server-core</module>
+		<module>server-http</module>
+		<module>proxy-core</module>
+		<module>cache-caffeine</module>
+		<module>validation-pgp</module>
+		<module>validation-cyclonedx</module>
+		<module>example</module>
 	</modules>
 
 	<licenses>
@@ -64,15 +74,17 @@
 	</developers>
 
 	<scm>
-		<url>https://github.com/RunedUniverse/jit-maven-repo-proxy</url>
+		<url>https://github.com/RunedUniverse/maven-repo-project</url>
 		<connection>
-			scm:git:git://github.com/RunedUniverse/jit-maven-repo-proxy.git</connection>
+			scm:git:git://github.com/RunedUniverse/maven-repo-project.git
+		</connection>
 		<developerConnection>
-			scm:git:git@github.com:RunedUniverse/jit-maven-repo-proxy.git</developerConnection>
+			scm:git:git@github.com:RunedUniverse/maven-repo-project.git
+		</developerConnection>
 	</scm>
 	<issueManagement>
 		<system>GitHub Issues</system>
-		<url>https://github.com/RunedUniverse/jit-maven-repo-proxy/issues</url>
+		<url>https://github.com/RunedUniverse/maven-repo-project/issues</url>
 	</issueManagement>
 
 	<properties>
@@ -88,19 +100,21 @@
 		<java-test-target-version>${java-test-source-version}</java-test-target-version>
 		<!-- ARTIFACT VERSIONS -->
 		<maven-version-min>3.3.9</maven-version-min>
-		<lombok-version>1.18.12</lombok-version>
+		<lombok-version>1.18.32</lombok-version>
 		<!-- ARTIFACT VERSIONS - COMPILER -->
-		<plugin-maven-clean-version>3.1.0</plugin-maven-clean-version>
-		<plugin-maven-toolchains-version>3.1.0</plugin-maven-toolchains-version>
-		<plugin-maven-resources-version>3.2.0</plugin-maven-resources-version>
-		<plugin-maven-compiler-version>3.8.0</plugin-maven-compiler-version>
-		<plugin-maven-jar-version>3.0.2</plugin-maven-jar-version>
-		<plugin-maven-source-version>3.2.1</plugin-maven-source-version>
-		<plugin-maven-javadoc-version>3.2.0</plugin-maven-javadoc-version>
-		<plugin-maven-surefire-version>3.0.0-M5</plugin-maven-surefire-version>
-		<plugin-maven-install-version>3.0.0-M1</plugin-maven-install-version>
-		<plugin-revelc-formatter-version>2.23.0</plugin-revelc-formatter-version>
-		<plugin-mycila-license-version>4.2.rc1</plugin-mycila-license-version>
+		<plugin-maven-clean-version>3.4.1</plugin-maven-clean-version>
+		<plugin-maven-toolchains-version>3.2.0</plugin-maven-toolchains-version>
+		<plugin-maven-dependency-version>3.10.0</plugin-maven-dependency-version>
+		<plugin-maven-resources-version>3.5.0</plugin-maven-resources-version>
+		<plugin-codehaus-flatten-version>1.7.3</plugin-codehaus-flatten-version>
+		<plugin-maven-compiler-version>3.14.0</plugin-maven-compiler-version>
+		<plugin-maven-jar-version>3.4.2</plugin-maven-jar-version>
+		<plugin-maven-source-version>3.3.1</plugin-maven-source-version>
+		<plugin-maven-javadoc-version>3.11.2</plugin-maven-javadoc-version>
+		<plugin-maven-surefire-version>3.2.5</plugin-maven-surefire-version>
+		<plugin-maven-install-version>3.1.4</plugin-maven-install-version>
+		<plugin-revelc-formatter-version>2.25.0</plugin-revelc-formatter-version>
+		<plugin-mycila-license-version>5.1.2</plugin-mycila-license-version>
 		<!-- ARTIFACT VERSIONS - WORKFLOW -->
 		<plugin-workflow-java-version>0.1.0</plugin-workflow-java-version>
 		<plugin-workflow-pipeline-version>0.1.0</plugin-workflow-pipeline-version>
@@ -109,7 +123,6 @@
 		<junit-platform-runner-version>1.8.2</junit-platform-runner-version>
 		<junit-jupiter-api-version>5.8.2</junit-jupiter-api-version>
 		<junit-jupiter-engine-version>5.8.2</junit-jupiter-engine-version>
-
 	</properties>
 
 	<profiles>
@@ -117,16 +130,30 @@
 		<profile>
 			<id>toolchain-openjdk-1-8-0</id>
 			<properties>
-				<jdk-toolchain-source-version>openjdk-1.8.0</jdk-toolchain-source-version>
-				<jdk-toolchain-test-version>openjdk-1.8.0</jdk-toolchain-test-version>
+				<toolchain-jdk-source-version>openjdk-1.8.0</toolchain-jdk-source-version>
+				<toolchain-jdk-test-version>openjdk-1.8.0</toolchain-jdk-test-version>
+			</properties>
+		</profile>
+		<profile>
+			<id>toolchain-openjdk-11</id>
+			<properties>
+				<toolchain-jdk-source-version>openjdk-11</toolchain-jdk-source-version>
+				<toolchain-jdk-test-version>openjdk-11</toolchain-jdk-test-version>
+			</properties>
+		</profile>
+		<profile>
+			<id>toolchain-openjdk-17</id>
+			<properties>
+				<toolchain-jdk-source-version>openjdk-17</toolchain-jdk-source-version>
+				<toolchain-jdk-test-version>openjdk-17</toolchain-jdk-test-version>
 			</properties>
 		</profile>
 		<!-- DEV-INSTALL -->
 		<profile>
 			<id>dev-install</id>
 			<properties>
-				<jdk-toolchain-source-version>openjdk-1.8.0</jdk-toolchain-source-version>
-				<jdk-toolchain-test-version>openjdk-1.8.0</jdk-toolchain-test-version>
+				<toolchain-jdk-source-version>openjdk-1.8.0</toolchain-jdk-source-version>
+				<toolchain-jdk-test-version>openjdk-1.8.0</toolchain-jdk-test-version>
 			</properties>
 			<build>
 				<defaultGoal>clean dev/install</defaultGoal>
@@ -136,7 +163,7 @@
 							<groupId>org.apache.maven.plugins</groupId>
 							<artifactId>maven-surefire-plugin</artifactId>
 							<configuration>
-								<groups>system</groups>
+								<groups>smoke,live,live-with-internet</groups>
 							</configuration>
 						</plugin>
 					</plugins>
@@ -170,7 +197,7 @@
 			<build>
 				<defaultGoal>
 					install/clean@pipeline
-					install/install@pipeline
+					install/install]@pipeline
 				</defaultGoal>
 			</build>
 		</profile>
@@ -178,7 +205,7 @@
 			<id>ci-test-build</id>
 			<build>
 				<defaultGoal>
-					junit/]test@pipeline
+					test/]test@pipeline
 				</defaultGoal>
 			</build>
 		</profile>
@@ -186,20 +213,34 @@
 			<id>ci-test-exec</id>
 			<build>
 				<defaultGoal>
-					junit/validate@pipeline
-					junit/test@pipeline
+					test/[validate]@pipeline
+					test/[test]@pipeline
 				</defaultGoal>
 			</build>
 		</profile>
 		<profile>
-			<id>test-system</id>
+			<id>test-smoke</id>
 			<build>
 				<plugins>
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-surefire-plugin</artifactId>
 						<configuration>
-							<groups>system</groups>
+							<groups>smoke</groups>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>test-live</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<groups>live</groups>
 						</configuration>
 					</plugin>
 				</plugins>
@@ -246,6 +287,32 @@
 			</pluginRepositories>
 		</profile>
 		<!-- LICENSES -->
+		<profile>
+			<id>license-mit-approve</id>
+			<activation>
+				<property>
+					<name>license-mit-approve</name>
+					<value>true</value>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.mycila</groupId>
+						<artifactId>license-maven-plugin</artifactId>
+						<configuration>
+							<dependencyPolicies combine.children="append">
+								<dependencyPolicy>
+									<type>LICENSE_NAME</type>
+									<rule>APPROVE</rule>
+									<value>The MIT License</value>
+								</dependencyPolicy>
+							</dependencyPolicies>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
 		<profile>
 			<id>license-apache2-approve</id>
 			<activation>
@@ -347,6 +414,86 @@
 				</plugins>
 			</build>
 		</profile>
+		<profile>
+			<id>license-epl-v20-approve</id>
+			<activation>
+				<property>
+					<name>license-epl-v20-approve</name>
+					<value>true</value>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.mycila</groupId>
+						<artifactId>license-maven-plugin</artifactId>
+						<configuration>
+							<dependencyPolicies combine.children="append">
+								<dependencyPolicy>
+									<type>LICENSE_NAME</type>
+									<rule>APPROVE</rule>
+									<value>Eclipse Public License v2.0</value>
+								</dependencyPolicy>
+								<dependencyPolicy>
+									<type>LICENSE_NAME</type>
+									<rule>APPROVE</rule>
+									<value>Eclipse Public License, Version 2.0</value>
+								</dependencyPolicy>
+								<dependencyPolicy>
+									<type>LICENSE_URL</type>
+									<rule>APPROVE</rule>
+									<value>
+										http://www.eclipse.org/legal/epl-v20.html
+									</value>
+								</dependencyPolicy>
+								<dependencyPolicy>
+									<type>LICENSE_URL</type>
+									<rule>APPROVE</rule>
+									<value>
+										https://www.eclipse.org/legal/epl-v20.html
+									</value>
+								</dependencyPolicy>
+							</dependencyPolicies>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>license-bouncycastle-approve</id>
+			<activation>
+				<property>
+					<name>license-bouncycastle-approve</name>
+					<value>true</value>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.mycila</groupId>
+						<artifactId>license-maven-plugin</artifactId>
+						<configuration>
+							<dependencyPolicies combine.children="append">
+								<dependencyPolicy>
+									<type>LICENSE_URL</type>
+									<rule>APPROVE</rule>
+									<value>
+										http://www.bouncycastle.org/licence.html
+									</value>
+								</dependencyPolicy>
+								<dependencyPolicy>
+									<type>LICENSE_URL</type>
+									<rule>APPROVE</rule>
+									<value>
+										https://www.bouncycastle.org/licence.html
+									</value>
+								</dependencyPolicy>
+							</dependencyPolicies>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
 	</profiles>
 
 	<dependencyManagement>
@@ -409,6 +556,10 @@
 				<artifactId>maven-toolchains-plugin</artifactId>
 			</plugin>
 			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+			</plugin>
+			<plugin>
 				<groupId>net.revelc.code.formatter</groupId>
 				<artifactId>formatter-maven-plugin</artifactId>
 			</plugin>
@@ -466,6 +617,11 @@
 				</plugin>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-dependency-plugin</artifactId>
+					<version>${plugin-maven-dependency-version}</version>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-resources-plugin</artifactId>
 					<version>${plugin-maven-resources-version}</version>
 				</plugin>
@@ -514,6 +670,25 @@
 						<dependencyExceptionMessage>1 or more dependencies got
 							rejected doe to invalid licenses! Contact the
 							Maintainer for a solution!</dependencyExceptionMessage>
+						<dependencyScopes>
+							<dependencyScope>import</dependencyScope>
+							<dependencyScope>compile</dependencyScope>
+							<!--<dependencyScope>runtime</dependencyScope>-->
+							<dependencyScope>system</dependencyScope>
+							<dependencyScope>test</dependencyScope>
+						</dependencyScopes>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.codehaus.mojo</groupId>
+					<artifactId>flatten-maven-plugin</artifactId>
+					<version>${plugin-codehaus-flatten-version}</version>
+					<configuration>
+						<outputDirectory>${project.build.directory}</outputDirectory>
+						<flattenedPomFilename>
+							${project.artifactId}-${project.version}.pom
+						</flattenedPomFilename>
+						<updatePomFile>true</updatePomFile>
 					</configuration>
 				</plugin>
 				<plugin>
@@ -526,9 +701,7 @@
 						<testSource>${java-test-source-version}</testSource>
 						<testTarget>${java-test-target-version}</testTarget>
 						<!-- use starting with version 3.12.0-->
-						<!--
 						<annotationProcessorPathsUseDepMgmt>true</annotationProcessorPathsUseDepMgmt>
-						-->
 						<annotationProcessorPaths>
 							<path>
 								<groupId>org.projectlombok</groupId>
@@ -570,6 +743,12 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-javadoc-plugin</artifactId>
 					<version>${plugin-maven-javadoc-version}</version>
+					<configuration>
+						<jdkToolchain>
+							<version>${toolchain-jdk-test-version}</version>
+						</jdkToolchain>
+						<failOnError>false</failOnError>
+					</configuration>
 				</plugin>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
