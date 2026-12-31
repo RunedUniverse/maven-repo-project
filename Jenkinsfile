@@ -1,6 +1,6 @@
 def evalValue(expression, path = null) {
     def output = sh( returnStdout: true, script: """
-            set -x; mvn org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate \
+            mvn org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate \
                 -Dexpression=${ expression } -q -DforceStdout \
                 ${ path==null ? '' : ('-pl='+path) }
         """);
@@ -31,7 +31,7 @@ def installArtifact(mod, parent = null) {
 	def metadata = [ 'groupId': groupId, 'artifactId': artifactId, 'version': version ];
 	echo "Building: ${ groupId }:${ artifactId }:${ version }"
 	try {
-		sh "set -x; mvn -P ${ REPOS },${ getToolchainId(mod) },ci-install -pl=${ relPath }"
+		sh "mvn -P ${ REPOS },${ getToolchainId(mod) },ci-install -pl=${ relPath }"
 	} finally {
 		def baseName = "${ artifactId }-${ version }"
 		// archive artifacts
@@ -80,8 +80,8 @@ def testArtifacts(mods, tag, toolchainId, testProfile, parent = null, properties
 
 		def modPaths = mods.collect({ it.relPathFrom(parent) }).join(',');
 		def props = properties.collect({ "-D${ it }" }).join(' ');
-		sh "set -x; mvn -P ${ REPOS },${ toolchainId },ci-test-build -pl=${ modPaths } ${ props }"
-		sh "set -x; mvn --fail-never -P ${ REPOS },${ toolchainId },ci-test-exec,${ testProfile } -pl=${ modPaths } ${ props }"
+		sh "mvn -P ${ REPOS },${ toolchainId },ci-test-build -pl=${ modPaths } ${ props }"
+		sh "mvn --fail-never -P ${ REPOS },${ toolchainId },ci-test-exec,${ testProfile } -pl=${ modPaths } ${ props }"
 		// check tests, archive reports in case junit flags errors
 		junit '*/target/surefire-reports/*.xml'
 		if(currentBuild.resultIsWorseOrEqualTo('UNSTABLE')) {
@@ -101,7 +101,7 @@ stage('Init Context') {
 }
 
 bundleContext {
-	node( label: 'linux' ) {
+	node( label: 'linux && java-8 && java-11 && java-17' ) {
 		stage('Checkout SCM') {
 			checkout(scm)
 			sh 'echo "-s=.mvn/settings.xml" >> .mvn/maven.config'
@@ -153,16 +153,16 @@ bundleContext {
 
 				stage('Update Maven Repo') {
 					echo 'purging local maven repository'
-					sh "set -x; mvn -P ${ REPOS } dependency:purge-local-repository -DactTransitively=false -DreResolve=false"
+					sh "mvn -P ${ REPOS } dependency:purge-local-repository -DactTransitively=false -DreResolve=false"
 
 					echo 'caching validation dependencies'
-					sh "set -x; mvn -P ${ REPOS },ci-validate dependency:resolve-plugins dependency:resolve -U --fail-never"
+					sh "mvn -P ${ REPOS },ci-validate dependency:resolve-plugins dependency:resolve -U --fail-never"
 
 					if(checkAllModules(match: 'all', active: false)) {
 						echo 'skipping build dependency download » unused'
 					} else {
 						echo 'caching build dependencies'
-						sh "set -x; mvn -P ${ REPOS },ci-install dependency:resolve -U --fail-never"
+						sh "mvn -P ${ REPOS },ci-install dependency:resolve -U --fail-never"
 					}
 				}
 
@@ -188,7 +188,7 @@ bundleContext {
 					// note: bugged maven artifact resolve requires all modules to be locally installed before license verification
 					def approvedLicenses = [ 'mit', 'apache2', 'epl-v10', 'epl-v20', 'bouncycastle' ]
 					def licenseProfiles = approvedLicenses.collect({ "license-${ it }-approve" }).join(',');
-					sh "set -x; mvn -P ${ REPOS },ci-validate,${ licenseProfiles } --fail-at-end -T1C"
+					sh "mvn -P ${ REPOS },ci-validate,${ licenseProfiles } --fail-at-end -T1C"
 				}
 
 				stage('Smoke Test') {
