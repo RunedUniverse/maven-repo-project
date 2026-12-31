@@ -23,11 +23,11 @@
 	<parent>
 		<groupId>net.runeduniverse.lib.repo</groupId>
 		<artifactId>maven-repo-project</artifactId>
-		<version>0.1.0</version>
+		<version>1.0.0</version>
 	</parent>
 
 	<artifactId>maven-repo-validation-pgp</artifactId>
-	<version>0.1.0</version>
+	<version>1.0.0</version>
 	<packaging>jar</packaging>
 
 	<name>Maven Repository Project [validation:pgp]</name>
@@ -83,8 +83,8 @@
 		<!-- VERSIONS -->
 		<java-source-version>1.8</java-source-version>
 		<!-- ARTIFACT VERSIONS -->
-		<maven-repo-project-bom-version>0.1.0</maven-repo-project-bom-version>
-		<maven-repo-project-sbom-version>0.1.0</maven-repo-project-sbom-version>
+		<maven-repo-project-bom-version>1.0.0</maven-repo-project-bom-version>
+		<maven-repo-project-sbom-version>1.0.0</maven-repo-project-sbom-version>
 		<runeduniverse-utils-bom-version>2.0.1</runeduniverse-utils-bom-version>
 		<caffeine-version>3.2.3</caffeine-version>
 	</properties>

@@ -22,7 +22,7 @@
 
 	<groupId>net.runeduniverse.lib.repo</groupId>
 	<artifactId>maven-repo-project</artifactId>
-	<version>0.1.0</version>
+	<version>1.0.0</version>
 	<packaging>pom</packaging>
 
 	<name>Maven Repository Project</name>

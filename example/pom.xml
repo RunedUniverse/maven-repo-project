@@ -23,7 +23,7 @@
 	<parent>
 		<groupId>net.runeduniverse.lib.repo</groupId>
 		<artifactId>maven-repo-project</artifactId>
-		<version>0.1.0</version>
+		<version>1.0.0</version>
 	</parent>
 
 	<groupId>net.runeduniverse.lib.repo.example</groupId>
@@ -85,8 +85,8 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<root-dir>..</root-dir>
 		<!-- ARTIFACT VERSIONS -->
-		<maven-repo-project-bom-version>0.1.0</maven-repo-project-bom-version>
-		<maven-repo-project-sbom-version>0.1.0</maven-repo-project-sbom-version>
+		<maven-repo-project-bom-version>1.0.0</maven-repo-project-bom-version>
+		<maven-repo-project-sbom-version>1.0.0</maven-repo-project-sbom-version>
 		<runeduniverse-utils-bom-version>2.0.1</runeduniverse-utils-bom-version>
 	</properties>
 

@@ -23,11 +23,11 @@
 	<parent>
 		<groupId>net.runeduniverse.lib.repo</groupId>
 		<artifactId>maven-repo-project</artifactId>
-		<version>0.1.0</version>
+		<version>1.0.0</version>
 	</parent>
 
 	<artifactId>maven-repo-project-bom</artifactId>
-	<version>0.1.0</version>
+	<version>1.0.0</version>
 	<packaging>pom</packaging>
 
 	<name>Maven Repository Project [BOM]</name>
@@ -79,16 +79,16 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<root-dir>..</root-dir>
 		<!-- ARTIFACT VERSIONS -->
-		<api-version>0.1.0</api-version>
-		<core-version>0.1.0</core-version>
-		<client-core-version>0.1.0</client-core-version>
-		<client-http-version>0.1.0</client-http-version>
-		<server-core-version>0.1.0</server-core-version>
-		<server-http-version>0.1.0</server-http-version>
-		<proxy-core-version>0.1.0</proxy-core-version>
-		<cache-caffeine-version>0.1.0</cache-caffeine-version>
-		<validation-pgp-version>0.1.0</validation-pgp-version>
-		<validation-cyclonedx-version>0.1.0</validation-cyclonedx-version>
+		<api-version>1.0.0</api-version>
+		<core-version>1.0.0</core-version>
+		<client-core-version>1.0.0</client-core-version>
+		<client-http-version>1.0.0</client-http-version>
+		<server-core-version>1.0.0</server-core-version>
+		<server-http-version>1.0.0</server-http-version>
+		<proxy-core-version>1.0.0</proxy-core-version>
+		<cache-caffeine-version>1.0.0</cache-caffeine-version>
+		<validation-pgp-version>1.0.0</validation-pgp-version>
+		<validation-cyclonedx-version>1.0.0</validation-cyclonedx-version>
 	</properties>
 
 	<dependencyManagement>

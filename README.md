@@ -3,12 +3,12 @@ The Maven Repository Project provides Maven Repository Client/Server/Proxy modul
 Additionally Artifact-Validators are available, for PGP signature and SBOM validation.
 
 All modules were designed with security and artifact transfer-speed in mind,
-to this end this project uses the Netty libraries and whenever possible tries to handle artifacts streams in a zero-copy fashion.
+to this end this project uses the Netty libraries and whenever possible tries to handle artifact streams in a zero-copy fashion.
 
 ## Modules
 We recommend to always use the **newest compatible combination** of Modules to get the newest bug and performance fixes.
 The **newest compatible combination** is always distributed through our Maven-style Bill-Of-Materials (BOM).
-The BOM's versions can imported into a Maven project as shown below.
+The BOM's versions can be imported into a Maven project as shown below.
 
 ### Maven Repository Project [BOM]
 [![MvnRepository](https://badges.mvnrepository.com/badge/net.runeduniverse.lib.repo/maven-repo-project-bom/badge.svg?label=MvnRepository)](https://mvnrepository.com/artifact/net.runeduniverse.lib.repo/maven-repo-project-bom)
@@ -21,7 +21,7 @@ This Maven-style Bill-of-Materials (BOM) always contains the currently **newest 
     <dependency>
       <groupId>net.runeduniverse.lib.repo</groupId>
       <artifactId>maven-repo-project-bom</artifactId>
-      <version>0.1.0</version>
+      <version>1.0.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>

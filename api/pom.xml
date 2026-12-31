@@ -23,11 +23,11 @@
 	<parent>
 		<groupId>net.runeduniverse.lib.repo</groupId>
 		<artifactId>maven-repo-project</artifactId>
-		<version>0.1.0</version>
+		<version>1.0.0</version>
 	</parent>
 
 	<artifactId>maven-repo-project-api</artifactId>
-	<version>0.1.0</version>
+	<version>1.0.0</version>
 	<packaging>jar</packaging>
 
 	<name>Maven Repository Project [API]</name>
